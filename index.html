@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptokiu99</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body { font-family: sans-serif; text-align: center; padding: 40px 20px; background: #17212b; color: white; }
+h1 { font-size: 28px; }
+#poin { font-size: 48px; font-weight: bold; color: #ffd700; }
+button { font-size: 20px; padding: 16px 32px; border: none; border-radius: 14px; background: #2ea6ff; color: white; }
+</style>
+</head>
+<body>
+<h1>👁️ Cryptokiu99</h1>
+<p id="sapa">Halo!</p>
+<p>Poin kamu</p>
+<div id="poin">0</div>
+<br>
+<button id="tombol">Check-in +10</button>
+<p id="pesan"></p>
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+const nama = tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "teman";
+document.getElementById("sapa").textContent = "Halo, " + nama + "!";
+let poin = Number(localStorage.getItem("poin") || 0);
+document.getElementById("poin").textContent = poin;
+document.getElementById("tombol").onclick = function () {
+  const hariIni = new Date().toDateString();
+  if (localStorage.getItem("terakhir") === hariIni) {
+    document.getElementById("pesan").textContent = "Sudah check-in hari ini, besok lagi ya.";
+    return;
+  }
+  poin = poin + 10;
+  localStorage.setItem("poin", poin);
+  localStorage.setItem("terakhir", hariIni);
+  document.getElementById("poin").textContent = poin;
+  document.getElementById("pesan").textContent = "Berhasil! +10 poin 🎉";
+};
+</script>
+</body>
+</html>
