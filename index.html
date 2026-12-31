@@ -2,14 +2,18 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Cryptokiu99</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body { font-family: sans-serif; text-align: center; padding: 40px 20px; background: #17212b; color: white; }
+body { font-family: sans-serif; text-align: center; padding: 30px 20px; background: #17212b; color: white; }
 h1 { font-size: 28px; }
 #poin { font-size: 48px; font-weight: bold; color: #ffd700; }
-button { font-size: 20px; padding: 16px 32px; border: none; border-radius: 14px; background: #2ea6ff; color: white; }
+#koin { font-size: 130px; background: none; border: none; cursor: pointer; transition: transform 0.05s; -webkit-tap-highlight-color: transparent; }
+#koin:active { transform: scale(0.92); }
+#checkin { font-size: 18px; padding: 14px 28px; border: none; border-radius: 14px; background: #2ea6ff; color: white; }
+.plus { position: fixed; font-size: 28px; font-weight: bold; color: #ffd700; pointer-events: none; animation: naik 0.8s forwards; }
+@keyframes naik { to { transform: translateY(-90px); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -17,8 +21,9 @@ button { font-size: 20px; padding: 16px 32px; border: none; border-radius: 14px;
 <p id="sapa">Halo!</p>
 <p>Poin kamu</p>
 <div id="poin">0</div>
-<br>
-<button id="tombol">Check-in +10</button>
+<button id="koin">🪙</button>
+<p>Ketuk koinnya!</p>
+<button id="checkin">Check-in +10</button>
 <p id="pesan"></p>
 <script>
 const tg = window.Telegram.WebApp;
@@ -27,19 +32,33 @@ tg.expand();
 const nama = tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "teman";
 document.getElementById("sapa").textContent = "Halo, " + nama + "!";
 let poin = Number(localStorage.getItem("poin") || 0);
-document.getElementById("poin").textContent = poin;
-document.getElementById("tombol").onclick = function () {
+const tampil = document.getElementById("poin");
+tampil.textContent = poin;
+function simpan() {
+  localStorage.setItem("poin", poin);
+  tampil.textContent = poin;
+}
+document.getElementById("koin").onclick = function (e) {
+  poin = poin + 1;
+  simpan();
+  if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+  const el = document.createElement("div");
+  el.className = "plus";
+  el.textContent = "+1";
+  el.style.left = e.clientX + "px";
+  el.style.top = e.clientY + "px";
+  document.body.appendChild(el);
+  setTimeout(function () { el.remove(); }, 800);
+};
+document.getElementById("checkin").onclick = function () {
   const hariIni = new Date().toDateString();
   if (localStorage.getItem("terakhir") === hariIni) {
     document.getElementById("pesan").textContent = "Sudah check-in hari ini, besok lagi ya.";
     return;
   }
   poin = poin + 10;
-  localStorage.setItem("poin", poin);
   localStorage.setItem("terakhir", hariIni);
-  document.getElementById("poin").textContent = poin;
+  simpan();
   document.getElementById("pesan").textContent = "Berhasil! +10 poin 🎉";
 };
-</script>
-</body>
-</html>
+<script>
