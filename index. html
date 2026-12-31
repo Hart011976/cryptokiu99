@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptokiu99</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body { font-family:sans-serif; text-align:center; background:#17212b; color:white; padding:20px; }
+#poin { font-size:48px; color:gold; font-weight:bold; }
+#koin { background:none; border:none; padding:0; }
+#koin img { width:220px; height:220px; border-radius:50%; display:block; }
+#koin:active { transform:scale(0.95); }
+#checkin { font-size:18px; padding:12px 24px; border-radius:12px; border:none; background:#2ea6ff; color:white; margin-top:20px; }
+.plus { position:fixed; color:gold; font-size:28px; font-weight:bold; pointer-events:none; }
+</style>
+</head>
+<body>
+<h1>👁️ Cryptokiu99</h1>
+<p id="sapa">Halo!</p>
+<p>Poin kamu</p>
+<div id="poin">0</div>
+<br>
+<button id="koin"><img src="IMG-20261231-WA0078.webp"></button>
+<br>
+<button id="checkin">Check-in hari ini +10</button>
+<p id="pesan"></p>
+<script>
+let tg = window.Telegram.WebApp;
+tg.ready();
+let nama = tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
+document.getElementById("sapa").textContent = "Halo, " + nama + "!";
+let poin = parseInt(localStorage.getItem("poin") || "0");
+let el = document.getElementById("poin");
+el.textContent = poin;
+function simpan() { localStorage.setItem("poin", poin); el.textContent = poin; }
+document.getElementById("koin").onclick = function(e) {
+  poin = poin + 1;
+  simpan();
+  let s = document.createElement("div");
+  s.className = "plus";
+  s.textContent = "+1";
+  s.style.left = e.clientX + "px";
+  s.style.top = e.clientY + "px";
+  document.body.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 700);
+};
+document.getElementById("checkin").onclick = function() {
+  let hari = new Date().toDateString();
+  if (localStorage.getItem("checkin") === hari) {
+    document.getElementById("pesan").textContent = "Sudah check-in hari ini, besok lagi ya.";
+  } else {
+    localStorage.setItem("checkin", hari);
+    poin = poin + 10;
+    simpan();
+    document.getElementById("pesan").textContent = "Check-in berhasil, +10 poin!";
+  }
+};
+</script>
+</body>
+</html>
