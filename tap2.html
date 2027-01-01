@@ -1,50 +1,57 @@
-<!DOCTYPE html>
-<html>
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cryptokiu99</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body { font-family:sans-serif; text-align:center; background:#17212b; color:white; padding:20px; }
-#poin { font-size:48px; color:gold; font-weight:bold; }
-#koin { background:none; border:none; padding:0; }
-#koin img { width:220px; height:220px; border-radius:50%; display:block; }
-#koin:active { transform:scale(0.95); }
-#checkin { font-size:18px; padding:12px 24px; border-radius:12px; border:none; background:#2ea6ff; color:white; margin-top:20px; }
-.plus { position:fixed; color:gold; font-size:28px; font-weight:bold; pointer-events:none; }
+body { font-family: sans-serif; text-align: center; background: #0f172a; color: white; margin: 0; padding: 20px; }
+#poin { font-size: 42px; font-weight: bold; color: #facc15; }
+#koin { width: 220px; height: 220px; border-radius: 50%; cursor: pointer; margin: 20px auto; display: block; }
+#koin:active { transform: scale(0.95); }
+#checkin { background: #facc15; border: none; padding: 12px 24px; border-radius: 12px; font-size: 16px; font-weight: bold; }
+#barLuar { width: 80%; height: 14px; background: #334155; border-radius: 10px; margin: 8px auto; overflow: hidden; }
+#barEnergi { height: 100%; background: #facc15; width: 100%; }
 </style>
 </head>
 <body>
-<h1>👁️ Cryptokiu99</h1>
-<p id="sapa">Halo!</p>
-<p>Poin kamu</p>
+<h2 id="sapa">Halo!</h2>
 <div id="poin">0</div>
-<br>
-<button id="koin"><img src="IMG-20261231-WA0078.webp"></button>
-<br>
-<button id="checkin">Check-in hari ini +10</button>
+<div>poin</div>
+<img id="koin" src="koin.png">
+<div id="energiTeks">⚡ Energi: 100/100</div>
+<div id="barLuar"><div id="barEnergi"></div></div>
+<button id="checkin">Check-in Harian +10</button>
 <p id="pesan"></p>
 <script>
 let tg = window.Telegram.WebApp;
 tg.ready();
 let nama = tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
-document.getElementById("sapa").textContent = "Halo, " + nama + "!";
+if (nama) document.getElementById("sapa").textContent = "Halo, " + nama + "!";
 let poin = parseInt(localStorage.getItem("poin") || "0");
-let el = document.getElementById("poin");
-el.textContent = poin;
-function simpan() { localStorage.setItem("poin", poin); el.textContent = poin; }
-document.getElementById("koin").onclick = function(e) {
+let energi = parseInt(localStorage.getItem("energi") || "100");
+function tampil() {
+  document.getElementById("poin").textContent = poin;
+  document.getElementById("energiTeks").textContent = "⚡ Energi: " + energi + "/100";
+  document.getElementById("barEnergi").style.width = energi + "%";
+}
+function simpan() {
+  localStorage.setItem("poin", poin);
+  localStorage.setItem("energi", energi);
+  tampil();
+}
+tampil();
+document.getElementById("koin").onclick = function() {
+  if (energi <= 0) {
+    document.getElementById("pesan").textContent = "Energi habis, tunggu ngisi dulu ya.";
+    return;
+  }
+  energi = energi - 1;
   poin = poin + 1;
   simpan();
-  let s = document.createElement("div");
-  s.className = "plus";
-  s.textContent = "+1";
-  s.style.left = e.clientX + "px";
-  s.style.top = e.clientY + "px";
-  document.body.appendChild(s);
-  setTimeout(function(){ s.remove(); }, 700);
 };
+setInterval(function() {
+  if (energi < 100) { energi = energi + 1; simpan(); }
+}, 2000);
 document.getElementById("checkin").onclick = function() {
   let hari = new Date().toDateString();
   if (localStorage.getItem("checkin") === hari) {
