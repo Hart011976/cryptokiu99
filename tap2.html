@@ -25,8 +25,7 @@ body { font-family: sans-serif; text-align: center; background: #0f172a; color: 
 <button id="checkin">Check-in Harian +10</button>
 <p id="pesan"></p>
 <script>
- = poin >= 5000 ? "💎 Diamond" : poin >= 2000 ? "🥇 Gold" : poin >= 500 ? "🥈 Silver" : "🥉 Bronze";
-document.getElementById("level").textContent = "Level: " + lvl;
+ 
 let poin = parseInt(localStorage.getItem("poin") || "0");
 let energi = parseInt(localStorage.getItem("energi") || "100");
 function tampil() {
