@@ -32,6 +32,8 @@ let energi = parseInt(localStorage.getItem("energi") || "100");
 function tampil() {
   document.getElementById("poin").textContent = poin;
   document.getElementById("energiTeks").textContent = "⚡ Energi: " + energi + "/100";
+let lvl = poin >= 5000 ? "💎 Diamond" : poin >= 2000 ? "🥇 Gold" : poin >= 500 ? "🥈 Silver" : "🥉 Bronze";
+document.getElementById("level").textContent = "Level: " + lvl;
   document.getElementById("barEnergi").style.width = energi + "%";
 }
 function simpan() {
