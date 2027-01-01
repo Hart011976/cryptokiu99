@@ -29,6 +29,8 @@ let tg = window.Telegram.WebApp;
 tg.ready();
 let nama = tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
 if (nama) document.getElementById("sapa").textContent = "Halo, " + nama + "!";
+let lvl = poin >= 5000 ? "💎 Diamond" : poin >= 2000 ? "🥇 Gold" : poin >= 500 ? "🥈 Silver" : "🥉 Bronze";
+document.getElementById("level").textContent = "Level: " + lvl;
 let poin = parseInt(localStorage.getItem("poin") || "0");
 let energi = parseInt(localStorage.getItem("energi") || "100");
 function tampil() {
